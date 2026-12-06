@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#362442">
+  <meta name="description" content="مغامرة عيد ميلاد سرية معمولة لهنا بكل الحب.">
+  <title>مغامرة عيد ميلاد لهنا ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="journey-mode">
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar journey-topbar">
+    <a class="brand" href="#top" aria-label="الصفحة الرئيسية لمفاجأة عيد ميلاد هنا"><span class="brand-mark">✦</span><span>عشانك يا هنا ♡</span></a>
+    <div class="journey-progress" aria-label="ترتيب المفاجأة">
+      <div class="progress-track"><span id="progressFill"></span></div>
+      <span id="stepCounter">مرحلة 01 / 06</span>
+    </div>
+    <button class="restart-button" id="restartJourney" type="button" title="نبدأ من الأول">↺ <span>نبدأ من الأول</span></button>
+  </header>
+
+  <main id="top" class="journey-main">
+    <!-- CHAPTER 1: a question unlocks the story -->
+    <section class="journey-step is-active" data-step-panel="0" id="chapter-welcome">
+      <div class="step-inner intro-step">
+        <div class="intro-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>⋆</span><span>♡</span></div>
+        <p class="eyebrow"><span class="eyebrow-star">✧</span> ششش يا هنا... فيه مفاجأة صغيرة ليكي</p>
+        <h1>يا هنا،<br><em>النهارده يومك إنتي!</em></h1>
+        <p class="step-lead">عملتلك مغامرة صغيرة فيها صور وشقاوة وحب كتير أوي 😭💗 بس الأول لازم تحلي السؤال!</p>
+        <div class="question-card">
+          <div class="question-count">سؤال صغير · 01</div>
+          <h2>أحلى حاجة في صحبتنا <em>إيه؟ 😂</em></h2>
+          <p>اختاري الإجابة اللي شبهنا أكتر...</p>
+          <div class="choice-list" data-choice-group="welcome">
+            <button class="choice-option" type="button" data-answer="laughs"><span class="choice-symbol">😂</span><span>بنتقطع من الضحك على أي حاجة</span><i>↗</i></button>
+            <button class="choice-option" type="button" data-answer="talks"><span class="choice-symbol">🤫</span><span>حكايات وأسرار محدش يعرفها</span><i>↗</i></button>
+            <button class="choice-option" type="button" data-answer="adventures"><span class="choice-symbol">✨</span><span>مغامرات وفوضى على طول</span><i>↗</i></button>
+          </div>
+          <p class="choice-reaction" id="welcomeReaction" hidden aria-live="polite"></p>
+          <button class="next-button" id="nextWelcome" type="button" disabled>يلا نفتح المفاجأة <span>→</span></button>
+          <p class="tiny-note" id="welcomeHint">اختاري واحدة عشان نعرف نفتح اللي بعدها 👀</p>
+        </div>
+        <div class="secret-easter-egg"><button class="secret-button" id="secretHanaButton" type="button">دوسي لو إنتي هنا 👀 (زر سري)</button><span class="secret-stamp" aria-hidden="true">سري<br>للغاية</span></div>
+        <div class="chapter-footnote"><span>✧</span> اللعبة دي معمولة عشانك إنتي وبس يا نجمة 💅</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: the photo stays hidden until tapped -->
+    <section class="journey-step" data-step-panel="1" id="chapter-photo" hidden>
+      <div class="step-inner">
+        <div class="chapter-heading">
+          <p class="chapter-label">مرحلة 01 <span>✧</span> أول ذكرى</p>
+          <h1>يلا نفتح<br><em>أول صورة! 👀</em></h1>
+          <p class="step-lead">في صورة مستنياكي ورا الغلاف... اضغطي عليها وسيبي السحر يبدأ.</p>
+        </div>
+        <div class="reveal-layout">
+          <div class="reveal-side-note"><span class="note-doodle">♡</span><p>صورة واحدة.<br>أعز اتنين.<br><em>وشقاوة مبتخلصش.</em></p><small>الألبوم · رقم 01</small></div>
+          <div class="hero-art" aria-label="مفاجأة صورة مخبية لهنا">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            <div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">✧</div><div class="sparkle sparkle-c">♡</div>
+            <div class="polaroid polaroid-back" id="photo-reveal-back">
+              <div class="back-photo-placeholder" id="photoBackPlaceholder"><div class="back-art">✿</div><span class="back-photo-hint">الصورة التانية 💗</span></div>
+              <span class="back-photo-caption">ذكرى رقم ٢</span>
+            </div>
+            <div class="polaroid polaroid-front" id="photo-reveal">
+              <div class="photo-reveal-cover" id="photoRevealCover">
+                <span class="cover-topline">ممنوع الحرق 🤫</span>
+                <div class="secret-orb" aria-hidden="true"><span>✦</span><i>♡</i></div>
+                <p>في حاجة حلوة<br><em>مستنياكي جوه...</em></p>
+                <button class="unveil-button" type="button" id="unlockPhotoButton" aria-expanded="false">افتحي الصورة <span>✧</span></button>
+                <small>عشان هنا بس 💗</small>
+              </div>
+              <div class="photo-placeholder">
+                <div class="sun-disc"></div>
+                <div class="friend-figure figure-one"><span class="hair"></span><span class="face"></span><span class="body"></span></div>
+                <div class="friend-figure figure-two"><span class="hair"></span><span class="face"></span><span class="body"></span></div>
+                <span class="photo-caption">أحلى ذكرى لينا ✨</span>
+              </div>
+              <div class="polaroid-caption"><span>إنتي + أنا</span><span class="caption-heart">♥</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="gallery-footnote photo-curation-note">الصور هنا جنى هي اللي بتختارها وتضيفها مخصوص ليكي، عشان المفاجأة تفضل من إيديها 💗</p>
+        <div class="step-actions centered">
+          <button class="next-button" id="nextPhoto" type="button" disabled>كمّلي يا نجمة <span>→</span></button>
+          <p class="tiny-note" id="photoHint">افتحي الصورة الأول، وبعدها نكمّل 💃</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: the gallery -->
+    <section class="journey-step" data-step-panel="2" id="chapter-gallery" hidden>
+      <div class="step-inner wide-step">
+        <div class="chapter-heading">
+          <p class="chapter-label">مرحلة 02 <span>✧</span> ألبوم الشقاوة والذكريات</p>
+          <h1>كل دي <em>ذكريات؟! 😭</em><br>إحنا كنا بنعمل كده؟</h1>
+          <p class="step-lead">دي لحظات لما نبص عليها نقول: فاااكرة؟! 😂</p>
+        </div>
+        <div class="gallery-heading">
+          <div><p class="eyebrow">ألبوم الذكريات اللي بيضحّكنا 😭</p><h3>صور صغيرة، <em>وشقاوة أكبر.</em></h3></div>
+        </div>
+        <div class="photo-wall" id="photoWall">
+          <article class="gallery-tile gallery-tile-one"><div class="gallery-art art-sunset"><span>☼</span></div><div class="gallery-caption"><span>صورة 01</span><b>يومنا الأحلى</b></div></article>
+          <article class="gallery-tile gallery-tile-two"><div class="gallery-art art-spark"><span>✦</span></div><div class="gallery-caption"><span>صورة 02</span><b>الشقاوة 😂</b></div></article>
+          <article class="gallery-tile gallery-tile-three"><div class="gallery-art art-heart"><span>♡</span></div><div class="gallery-caption"><span>صورة 03</span><b>إنتي وأنا ♡</b></div></article>
+          <article class="gallery-tile gallery-tile-four"><div class="gallery-art art-moon"><span>☾</span></div><div class="gallery-caption"><span>صورة 04</span><b>حواديت بالليل</b></div></article>
+          <article class="gallery-tile gallery-tile-five"><div class="gallery-art art-flower"><span>✿</span></div><div class="gallery-caption"><span>صورة 05</span><b>مشاوير صغيرة</b></div></article>
+          <article class="gallery-tile gallery-tile-six"><div class="gallery-art art-star"><span>✧</span></div><div class="gallery-caption"><span>صورة 06</span><b>ذكريات العمر</b></div></article>
+          <article class="gallery-tile gallery-tile-seven"><div class="gallery-art art-cloud"><span>☁</span></div><div class="gallery-caption"><span>صورة 07</span><b>دنيتنا الصغيرة</b></div></article>
+          <article class="gallery-tile gallery-tile-eight"><div class="gallery-art art-ribbon"><span>୨୧</span></div><div class="gallery-caption"><span>صورة 08</span><b>واللي جاي أكتر 😭</b></div></article>
+        </div>
+        <p class="gallery-footnote" id="photoUploadStatus">الصور والذكريات هنا جنى هي اللي بتختارها وتضيفها بنفسها، عشان تفضل المفاجأة شخصية ومخصوصة ليكي 💗</p>
+        <div class="friendship-scanner" id="friendshipScanner">
+          <div class="scanner-topline"><span>مختبر هنا · تحليل الصداقة</span><span class="scanner-live"><i></i> علمي جدًا جدًا</span></div>
+          <div class="scanner-main"><div class="scanner-emoji" id="scannerEmoji" aria-hidden="true">🧪</div><div><h3>عندنا حالة محتاجة تحليل 😂</h3><p>النظام هيقيس مستوى الشقاوة والضحك وكمية الحب اللي في الصداقة دي.</p></div></div>
+          <div class="scanner-bars" aria-label="مؤشرات تحليل الصداقة">
+            <div class="scanner-meter"><span>مستوى الشقاوة</span><div><i id="scannerChaosBar"></i></div><b id="scannerChaosValue">???</b></div>
+            <div class="scanner-meter"><span>مخزون الضحك</span><div><i id="scannerLaughBar"></i></div><b id="scannerLaughValue">???</b></div>
+            <div class="scanner-meter"><span>مستوى الحب</span><div><i id="scannerLoveBar"></i></div><b id="scannerLoveValue">???</b></div>
+          </div>
+          <div class="scanner-result" id="scannerResult" hidden aria-live="polite"><span class="scanner-result-stamp">التقرير جاهز ✓</span><h4 id="scannerHeadline">النتيجة...</h4><p id="scannerCopy"></p></div>
+          <button class="scanner-button" id="runScanner" type="button">اعملي التحليل يا دكتورة 🧪</button>
+          <p class="scanner-disclaimer">ملحوظة: الجهاز ده مش معتمد من وزارة الصداقة، بس هو عارف هنا كويس 😂</p>
+        </div>
+        <div class="question-card compact-question">
+          <div class="question-count">سؤال صغير · 02</div>
+          <h2>صاحبتنا دي توصفها <em>كلمة إيه؟ 👀</em></h2>
+          <div class="choice-pills" data-choice-group="gallery">
+            <button class="choice-pill" type="button" data-answer="chaos">فوضى بس حلوة ✦</button>
+            <button class="choice-pill" type="button" data-answer="comfort">إنتي الأمان ♡</button>
+            <button class="choice-pill" type="button" data-answer="forever">صحاب لحد ما نكبر ☾</button>
+          </div>
+          <p class="choice-reaction" id="galleryReaction" hidden aria-live="polite"></p>
+          <button class="next-button" id="nextGallery" type="button" disabled>في جواب مستنيكي 💌 <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: letter opens on tap -->
+    <section class="journey-step" data-step-panel="3" id="chapter-letter" hidden>
+      <div class="step-inner letter-step">
+        <div class="chapter-heading">
+          <p class="chapter-label">مرحلة 03 <span>✧</span> كلام من القلب</p>
+          <h1>الكلام ده<br><em>مش رسالة واتساب 😭</em></h1>
+          <p class="step-lead">في حاجات عايزة أقولها لك من زمان... يلا افتحي الجواب.</p>
+        </div>
+        <div class="letter-card letter-closed" id="letterCard">
+          <div class="letter-tape tape-left"></div><div class="letter-tape tape-right"></div>
+          <span class="letter-flower">✿</span>
+          <div class="letter-seal" id="letterSeal"><span>هـ</span><i>♡</i></div>
+          <div class="letter-cover-copy" id="letterCoverCopy">
+            <p class="letter-overline">جواب سري من جنى لهنا 💗</p>
+            <h2>يا <em>هنا،</em></h2>
+            <p class="letter-cover-sub">افتحي الجواب بس أوعي تعملي نفسك مش متأثرة 😭</p>
+            <button class="unveil-button letter-open-button" id="openLetterButton" type="button">افتحي الجواب <span>♡</span></button>
+          </div>
+          <div class="letter-inside" id="letterInside" hidden>
+            <p class="letter-overline">لأحلى هنا في الدنيا 💗</p>
+            <h2>يا <em>هنا،</em></h2>
+            <div class="letter-message" id="letterMessage">
+              <p class="placeholder-line">كلام جنى هيبقى هنا.</p>
+              <p class="placeholder-hint">اكتبي اللي في قلبك، بالمصري ومن غير أي تكليف.</p>
+            </div>
+            <div class="letter-signoff">من قلبي لقلبك، <span>♡</span></div>
+            <div class="letter-stamp">حب<br>وشقاوة</div>
+          </div>
+        </div>
+        <div class="step-actions centered">
+          <button class="next-button" id="nextLetter" type="button" disabled>بقى في الفيلم 🎬 <span>→</span></button>
+          <p class="tiny-note" id="letterHint">دوسي على الجواب عشان يتفتح 💌</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: video/movie -->
+    <section class="journey-step" data-step-panel="4" id="chapter-movie" hidden>
+      <div class="step-inner">
+        <div class="chapter-heading">
+          <p class="chapter-label">مرحلة 04 <span>✧</span> فيلمنا إحنا</p>
+          <h1>لو صداقتنا فيلم...<br><em>هيبقى كوميدي والله 😂</em></h1>
+          <p class="step-lead">اللقطات العبيطة والضحك واللحظات اللي مش هننساها. يلا نفتكرها بالفيديو!</p>
+        </div>
+        <div class="movie-layout journey-movie-layout">
+          <div class="movie-copy"><p class="eyebrow">دلوقتي على الشاشة · إنتي وأنا</p><h2>شقاوتنا <em>بالفيديو أحلى 😂</em></h2><p>الفيديو هنا جنى هي اللي هتختاره وتضيفه مخصوص ليكي، عشان كل ذكرياتنا تبقى باختيارها 💗</p><div class="movie-promise"><span>♡</span> أول ما الفيديو يشتغل، الموسيقى هتقف.</div></div>
+          <div class="video-card">
+            <div class="video-shell" id="videoShell">
+              <div class="video-placeholder" id="videoPlaceholder">
+                <span class="video-spark spark-left">✦</span><span class="video-spark spark-right">✧</span>
+                <button class="play-preview" type="button" id="previewPlay" aria-label="تفاصيل معاينة الفيديو"><span>▶</span></button>
+                <p>فيديو ذكرياتنا هيبقى هنا</p><small>جنى هتضيف الفيديو مخصوص ليكي</small>
+              </div>
+              <video id="friendVideo" controls playsinline preload="metadata" hidden></video>
+            </div>
+            <div class="video-meta"><span><i class="video-dot"></i> فيلمنا إحنا</span><span>ضحكنا وشقاوتنا ♡</span></div>
+            <p class="upload-help video-curation-note" id="videoUploadStatus">الفيديوهات هنا جنى هي اللي بتختارها وتركّبها؛ مفيش إضافة أو حذف من صفحة المفاجأة 💗</p>
+          </div>
+        </div>
+        <div class="question-card compact-question movie-question">
+          <div class="question-count">سؤال صغير · 03</div>
+          <h2>فيلم صداقتنا نوعه إيه؟ <em>😂</em></h2>
+          <div class="choice-pills" data-choice-group="movie">
+            <button class="choice-pill" type="button" data-answer="comedy">كوميدي طبعًا 😂</button>
+            <button class="choice-pill" type="button" data-answer="adventure">مغامرة ومشاكل ✦</button>
+            <button class="choice-pill" type="button" data-answer="comfort-film">فيلم يفرّح القلب ♡</button>
+          </div>
+          <p class="choice-reaction" id="movieReaction" hidden aria-live="polite"></p>
+          <button class="next-button" id="nextMovie" type="button" disabled>يلا على الأغاني 🎶 <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: songs live at the end -->
+    <section class="journey-step" data-step-panel="5" id="chapter-soundtrack" hidden>
+      <div class="step-inner soundtrack-step">
+        <div class="chapter-heading">
+          <p class="chapter-label">آخر مرحلة <span>✧</span> أغاني بتوصف هنا</p>
+          <h1>لو هنا كانت قائمة أغاني...<br><em>الأغاني دي هتوصفها 🎶</em></h1>
+          <p class="step-lead">جنى اختارتلك الأغاني اللي أول ما تسمعيها تقولي: دي هنا والله! 💗</p>
+        </div>
+        <div class="soundtrack-section">
+          <div class="soundtrack-heading">
+            <div><p class="eyebrow">قائمة أغاني من جنى لهنا 💗</p><h2>أنا <em>اخترتلك الأغاني دي.</em></h2><p class="soundtrack-intro">حاسّة إن الأغاني دي لايقة عليكي وبتفكرني بيكي — كل أغنية فيها حاجة منك.</p></div>
+            <div class="vinyl-art" aria-hidden="true"><span class="vinyl-label">هـ</span><i>♫</i></div>
+          </div>
+          <div class="soundtrack-controls">
+            <button class="sound-chip final-music-button" id="musicToggle" type="button" aria-pressed="false"><span class="sound-dot"></span><span id="musicLabel">شغّلي أغنية عيد الميلاد</span><span class="music-note">♫</span></button>
+            <span class="soundtrack-caption">لحن عيد ميلاد صغير عشان اللحظة دي 🎂</span>
+          </div>
+          <div class="track-list" id="trackList">
+            <article class="track-entry sample-track"><span class="track-index">01</span><div class="track-art track-art-pink">♫</div><div class="track-copy"><h3>أول أغنية هنا</h3><p>الأغنية اللي فكرتني بهنا</p></div><span class="track-tag">اختيار جنى</span></article>
+            <article class="track-entry sample-track"><span class="track-index">02</span><div class="track-art track-art-lilac">✧</div><div class="track-copy"><h3>تاني أغنية هنا</h3><p>هنا بطلة الحكاية طبعًا 💅</p></div><span class="track-tag">اختيار جنى</span></article>
+            <article class="track-entry sample-track"><span class="track-index">03</span><div class="track-art track-art-peach">♡</div><div class="track-copy"><h3>النشيد الرسمي بتاعنا</h3><p>لذكريات هنفضل نحكي عنها</p></div><span class="track-tag">اختيار جنى</span></article>
+          </div>
+          <p class="upload-help song-curation-note" id="songUploadStatus">الأغاني دي من اختيار جنى ليكي 💗 وهي بس اللي بتضيف أو تغيّر المحتوى في الموقع.</p>
+        </div>
+        <div class="final-wish">
+          <span class="wish-star">✷</span>
+          <p class="wish-small">والأحلى لسه جاي... 💗</p>
+          <h2>الحكاية لسه<br><em>بتبدأ يا هنا!</em></h2>
+          <p>ضحك أكتر، ومغامرات أكتر، وصحوبية أحلى كل يوم.</p>
+          <div class="cake-illustration" aria-label="رسمة تورتة عيد ميلاد"><span class="candle candle-one"></span><span class="candle candle-two"></span><span class="candle candle-three"></span><div class="cake-top"></div><div class="cake-body"></div><div class="cake-plate"></div></div>
+          <p class="final-signoff">كل سنة وإنتي طيبة يا هنا <span>♡</span></p>
+          <p class="footer-note">موقع صغير، وحب كبير ✧</p>
+          <div class="bestie-award" id="bestieAward">
+            <div class="award-confetti-mark" aria-hidden="true"><span>✦</span><span>✧</span><span>✿</span></div>
+            <p class="award-kicker">وثيقة رسمية غير رسمية · 2026</p>
+            <div class="award-medal" id="awardMedal" aria-hidden="true">🏆</div>
+            <p class="award-overline">جوائز هنا</p>
+            <h3 id="awardTitle">جائزتك مستنياكي...</h3>
+            <p class="award-description" id="awardDescription">اضغطي على الزر عشان اللجنة اللي في دماغي تاخد قرار مهم أوي.</p>
+            <button class="award-button" id="awardButton" type="button">طلّعي الكأس 🏆</button>
+            <p class="award-legal">صالحة للأبد · وممنوع الاستئناف وقت الخناق 😂</p>
+          </div>
+          <button class="restart-final" id="restartAtEnd" type="button">نعيد الفوضى من الأول ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer journey-footer"><span>عشان هنا، من قلبي</span><span id="footerChapter">حكاية صغيرة ورا حكاية ✧</span><span>شقاوة وضحك وحب ♡</span></footer>
+  <script src="./script.js"></script>
+</body>
+</html>
